@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同行二人・四國遍路隨身旅伴（高知進・岡山出）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            serif: ['"Noto Serif JP"', '"Noto Sans TC"', 'serif'],
+          },
+          colors: {
+            washi: {
+              bg: '#F7F3EA',
+              card: '#FCFBF7',
+              soft: '#EFE9DC',
+              border: '#DDD3BE',
+            },
+            indigoHenro: {
+              DEFAULT: '#1E3A5F',
+              dark: '#13263F',
+              light: '#2F5686',
+            },
+            vermilion: {
+              seal: '#B83A2D',
+              soft: '#F9ECEA',
+            },
+            moss: {
+              henro: '#3F624D',
+              soft: '#EAF2ED',
+            },
+            ink: {
+              main: '#24211D',
+              muted: '#5F5950',
+            },
+          },
+          boxShadow: {
+            washi: '0 6px 24px -6px rgba(36, 33, 29, 0.08), 0 1px 3px rgba(36, 33, 29, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 和紙底紋與墨書細節樣式 */
+    body {
+      background-color: #F7F3EA;
+      background-image:
+        radial-gradient(rgba(30, 58, 95, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(184, 58, 45, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #24211D;
+      overflow-x: hidden;
+    }
+
+    .henro-seal {
+      border: 1.5px solid #B83A2D;
+      color: #B83A2D;
+      background-color: #F9ECEA;
+      font-family: "Noto Serif JP", serif;
+      letter-spacing: 0.08em;
+    }
+
+    .tab-btn-active {
+      background-color: #1E3A5F;
+      color: #FCFBF7;
+      border-color: #1E3A5F;
+      box-shadow: 0 4px 12px -3px rgba(30, 58, 95, 0.35);
+    }
+
+    .tab-btn-inactive {
+      background-color: #FCFBF7;
+      color: #24211D;
+      border-color: #DDD3BE;
+    }
+
+    .tab-btn-inactive:hover {
+      background-color: #EFE9DC;
+      border-color: #1E3A5F;
+    }
+
+    /* 客製捲軸與勾選動畫 */
+    .custom-checkbox:checked {
+      background-color: #3F624D;
+      border-color: #3F624D;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigoHenro selection:text-white">
+  <!-- 頂部和紙導覽與遍路標題區 -->
+  <header class="sticky top-0 z-30 border-b border-washi-border bg-washi-card/95 backdrop-blur-md">
+    <div class="mx-auto max-w-5xl px-4 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="henro-seal inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-xs font-bold">
+            遍路
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-serif text-base font-bold text-indigoHenro-dark sm:text-xl">
+                四國遍路隨身旅伴（第一段 7 天）
+              </h1>
+              <span class="rounded-full bg-moss-soft px-2.5 py-0.5 text-xs font-medium text-moss-henro">
+                高知進・岡山出
+              </span>
+            </div>
+            <p class="text-xs text-ink-muted">
+              D1 直奔德島 → 第 1～10 番＆鴨島斷點 → 丸龜城・高松城跡・屋島 → D7 岡山返台
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-ink-muted">
+          <span class="hidden rounded-lg border border-washi-border bg-washi-soft px-2.5 py-1 sm:inline-block">
+            同行二人・自動存檔
+          </span>
+        </div>
+      </div>
+
+      <!-- 主功能分頁列（行動裝置橫向好點按，桌面完整排列） -->
+      <nav aria-label="主要功能分頁" class="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button
+          type="button"
+          data-tab="checklist"
+          class="tab-btn tab-btn-active shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          ✓ 可勾選清單
+        </button>
+        <button
+          type="button"
+          data-tab="transit"
+          class="tab-btn tab-btn-inactive shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          🚃 巴士與 JR 查詢
+        </button>
+        <button
+          type="button"
+          data-tab="weather"
+          class="tab-btn tab-btn-inactive shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          🌤 當地即時天氣
+        </button>
+        <button
+          type="button"
+          data-tab="translator"
+          class="tab-btn tab-btn-inactive shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          🗣️ 遍路翻譯句型
+        </button>
+        <button
+          type="button"
+          data-tab="photos"
+          class="tab-btn tab-btn-inactive shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          📷 拍照記錄
+        </button>
+        <button
+          type="button"
+          data-tab="itinerary"
+          class="tab-btn tab-btn-inactive shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+        >
+          🗺️ 7 天行程總覽
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 提示訊息列（取代 alert/confirm） -->
+  <div id="toastBanner" class="mx-auto mt-3 hidden max-w-5xl px-4 sm:px-6">
+    <div
+      id="toastInner"
+      class="flex items-center justify-between rounded-xl border border-indigoHenro/30 bg-indigoHenro-dark px-4 py-2.5 text-xs text-white shadow-washi sm:text-sm"
+    >
+      <span id="toastMessage"></span>
+      <button
+        type="button"
+        id="toastCloseBtn"
+        class="ml-3 rounded-lg px-2 py-0.5 text-xs text-white/80 hover:bg-white/10 hover:text-white"
+      >
+        關閉
+      </button>
+    </div>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+    <!-- ============================================================ -->
+    <!-- 1. 可勾選清單（Checklist）                                     -->
+    <!-- ============================================================ -->
+    <section id="panel-checklist" class="tab-panel space-y-5">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+              行前與隨身檢核
+            </span>
+            <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+              遍路裝備・分段行程・返台托運清單
+            </h2>
+            <p class="mt-0.5 text-xs text-ink-muted sm:text-sm">
+              勾選狀態與新增項目會自動保存在本機瀏覽器（localStorage）。
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="resetChecklistBtn"
+              class="rounded-xl border border-vermilion-seal/40 bg-vermilion-soft px-3.5 py-2 text-xs font-semibold text-vermilion-seal transition hover:bg-vermilion-seal hover:text-white"
+            >
+              重設預設清單
+            </button>
+          </div>
+        </div>
+
+        <!-- 總進度條 -->
+        <div class="mt-4 rounded-xl border border-washi-border bg-washi-soft/70 p-3.5">
+          <div class="flex items-center justify-between text-xs font-semibold sm:text-sm">
+            <span class="text-indigoHenro-dark">整體完成進度</span>
+            <span id="checklistProgressText" class="text-moss-henro">0 / 0 項（0%）</span>
+          </div>
+          <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-washi-border">
+            <div
+              id="checklistProgressBar"
+              class="h-full rounded-full bg-moss-henro transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 新增自訂項目表單 -->
+        <form id="addChecklistForm" class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+          <select
+            id="newChecklistCategory"
+            aria-label="選擇清單分類"
+            class="rounded-xl border border-washi-border bg-washi-card px-3 py-2.5 text-xs font-medium text-ink-main focus:border-indigoHenro focus:outline-none sm:col-span-4 sm:text-sm"
+          >
+            <option value="gear">遍路裝備與補給</option>
+            <option value="d1_d4">D1–D4 德島（1–10番＆鴨島斷點）</option>
+            <option value="d5_d7">D5–D7 高松・屋島・岡山返台</option>
+          </select>
+          <input
+            type="text"
+            id="newChecklistInput"
+            placeholder="輸入自訂待辦或裝備，例如：備用鞋帶、超商飯糰..."
+            class="rounded-xl border border-washi-border bg-washi-card px-3.5 py-2.5 text-xs text-ink-main placeholder:text-ink-muted/70 focus:border-indigoHenro focus:outline-none sm:col-span-6 sm:text-sm"
+          />
+          <button
+            type="submit"
+            class="rounded-xl bg-indigoHenro px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark sm:col-span-2 sm:text-sm"
+          >
+            ＋ 加入
+          </button>
+        </form>
+      </div>
+
+      <!-- 分類清單容器 -->
+      <div id="checklistCategoriesContainer" class="grid grid-cols-1 gap-5 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. 巴士與 JR 查詢系統（JR & Bus Lookup Hub）                  -->
+    <!-- ============================================================ -->
+    <section id="panel-transit" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+          鐵道與客運查詢
+        </span>
+        <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+          巴士與 JR 查詢系統（單買票券最划算）
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+          整趟長途 JR 單程車資總和約 12,440 日圓，建議直接購買單程票或刷 IC 卡／現金搭乘，無需購買四國鐵路周遊券。出發前請點選下方官方系統確認當日最新班次。
+        </p>
+
+        <!-- 官方查詢系統連結卡片 -->
+        <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="flex flex-col justify-between rounded-2xl border border-washi-border bg-washi-soft/60 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-indigoHenro-dark">JR 四國 時刻表・路線檢索</h3>
+                <span class="rounded-md bg-indigoHenro/10 px-2 py-0.5 text-[11px] font-semibold text-indigoHenro">
+                  JR 特急／高德線／德島線
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                查詢高知站經阿波池田轉德島站、德島往返板東／鴨島，以及德島往高松特急「渦潮號」時刻與車資。
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a
+                href="https://www.jr-shikoku.co.jp/01_trainbus/jikoku/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-xl bg-indigoHenro px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark"
+              >
+                開啟時刻表檢索 ↗
+              </a>
+              <a
+                href="https://www.jr-shikoku.co.jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-xl border border-washi-border bg-washi-card px-3 py-2 text-xs font-semibold text-ink-main transition hover:border-indigoHenro"
+              >
+                JR 四國官網 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-washi-border bg-washi-soft/60 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-indigoHenro-dark">とさでん交通 空港連絡バス</h3>
+                <span class="rounded-md bg-moss-soft px-2 py-0.5 text-[11px] font-semibold text-moss-henro">
+                  D1 高知機場 → 高知站
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                中午抵達高知龍馬機場後，搭乘機場連絡巴士前往 JR 高知站（約 25–30 分鐘），衔接下午前往德島的 JR 特急。
+              </p>
+            </div>
+            <div class="mt-4">
+              <a
+                href="https://www.tosaden.co.jp/bus/airport.php"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-xl bg-indigoHenro px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark"
+              >
+                查詢高知機場巴士 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-washi-border bg-washi-soft/60 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-indigoHenro-dark">とくしまバスNavi（德島巴士導航）</h3>
+                <span class="rounded-md bg-moss-soft px-2 py-0.5 text-[11px] font-semibold text-moss-henro">
+                  D2–D4 德島札所接駁
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                查詢德島市區與第 1～10 番札所周邊路線巴士、站牌位置與時刻，協助徒步起訖點接駁。
+              </p>
+            </div>
+            <div class="mt-4">
+              <a
+                href="https://transfer.navitime.biz/tokushima/pc/map/Top"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-xl bg-indigoHenro px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark"
+              >
+                開啟とくしまバスNavi ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-washi-border bg-washi-soft/60 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-indigoHenro-dark">ことでんバス 屋島大橋線・山上接駁</h3>
+                <span class="rounded-md bg-vermilion-soft px-2 py-0.5 text-[11px] font-semibold text-vermilion-seal">
+                  D6 屋島寺・屋島展望台
+                </span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                查詢前往屋島與第 84 番屋島寺、屋島展望台的巴士路線與班次，務必事先確認下山末班車時間。
+              </p>
+            </div>
+            <div class="mt-4">
+              <a
+                href="https://www.kotoden.co.jp/publichtm/bus/rosen/yashimaoohashi/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-xl bg-indigoHenro px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark"
+              >
+                查詢屋島巴士路線 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 關鍵轉乘速記卡 -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi">
+          <div class="text-xs font-bold text-vermilion-seal">DAY 1 轉乘重點</div>
+          <h3 class="mt-1 font-bold text-indigoHenro-dark">高知 → 阿波池田 → 德島</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            機場巴士抵高知站後搭 JR 土讚線特急往北至「阿波池田站」，再轉乘 JR 德島線特急往東至「德島站」。全程含轉車約 2.5～3.5 小時，阿波池田站內轉乘建議預留 10～20 分鐘以上。
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi">
+          <div class="text-xs font-bold text-vermilion-seal">DAY 6 屋島重點</div>
+          <h3 class="mt-1 font-bold text-indigoHenro-dark">屋島寺（84番）＆ 屋島展望台</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            高松市區搭電車至屋島站轉乘山上接駁巴士，可將第 84 番屋島寺與屋島展望台排在同一趟上山動線；山上接駁巴士班次較固定且有末班車，上山前先查好回程時間。
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi">
+          <div class="text-xs font-bold text-vermilion-seal">DAY 7 返台重點</div>
+          <h3 class="mt-1 font-bold text-indigoHenro-dark">高松 → 岡山站 → 岡山機場</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            搭 JR 快速「Marine Liner」橫越瀨戶大橋至岡山站（約 55 分鐘），出站往西口搭利木津巴士至岡山機場（約 30 分鐘）。建議起飛前至少 3.5～4 小時從高松出發，預留金剛杖托運時間。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. 當地天氣即時狀況（Live Local Weather）                      -->
+    <!-- ============================================================ -->
+    <section id="panel-weather" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+              Open-Meteo 即時氣象
+            </span>
+            <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+              四國遍路與行程據點即時天氣
+            </h2>
+            <p id="weatherLastUpdated" class="mt-0.5 text-xs text-ink-muted">
+              正在準備載入氣象資料...
+            </p>
+          </div>
+          <button
+            type="button"
+            id="refreshWeatherBtn"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigoHenro px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark sm:text-sm"
+          >
+            ↻ 重新整理天氣
+          </button>
+        </div>
+
+        <div id="weatherGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. 翻譯功能（Pilgrimage & Travel Phrase Translator）          -->
+    <!-- ============================================================ -->
+    <section id="panel-translator" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+          遍路與旅途日語
+        </span>
+        <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+          四國遍路參拜・交通・餐飲與住宿翻譯句型
+        </h2>
+        <p class="mt-1 text-xs text-ink-muted sm:text-sm">
+          可依情境篩選或輸入關鍵字搜尋；支援日語語音朗讀（使用瀏覽器 `ja-JP` 語音合成）。
+        </p>
+
+        <!-- 情境篩選與搜尋列 -->
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div id="phraseCategoryButtons" class="flex flex-wrap gap-1.5"></div>
+          <input
+            type="text"
+            id="phraseSearchInput"
+            placeholder="搜尋中文情境、日文或羅馬拼音（如：納經、晚到、巴士、水）..."
+            class="flex-1 rounded-xl border border-washi-border bg-washi-card px-3.5 py-2 text-xs text-ink-main placeholder:text-ink-muted/70 focus:border-indigoHenro focus:outline-none sm:text-sm"
+          />
+        </div>
+
+        <!-- 即時組合常用問句小工具 -->
+        <div class="mt-4 rounded-xl border border-washi-border bg-washi-soft/70 p-3.5">
+          <div class="text-xs font-bold text-indigoHenro-dark">快速組合「我想去／請問…」句型</div>
+          <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+            <select
+              id="phraseBuilderSelect"
+              aria-label="選擇快速組合目的"
+              class="rounded-xl border border-washi-border bg-washi-card px-3 py-2 text-xs text-ink-main focus:border-indigoHenro focus:outline-none sm:w-64 sm:text-sm"
+            >
+              <option value="nokyo">納經所（蓋章／墨書）在哪裡？</option>
+              <option value="bus_stop">最近的公車站牌在哪裡？</option>
+              <option value="water">可以裝飲用水／買水嗎？</option>
+              <option value="late_checkin">因為步行／搭車延誤會晚到</option>
+              <option value="luggage_staff">金剛杖／長條行李可以托運嗎？</option>
+            </select>
+            <div id="phraseBuilderResult" class="flex-1 rounded-xl border border-washi-border bg-washi-card px-3.5 py-2 text-xs sm:text-sm"></div>
+            <button
+              type="button"
+              id="speakBuilderBtn"
+              class="rounded-xl bg-moss-henro px-3.5 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:text-sm"
+            >
+              🔊 朗讀
+            </button>
+          </div>
+        </div>
+
+        <!-- 句型卡片清單 -->
+        <div id="phraseCardsContainer" class="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. 拍照記錄（Photo Journal）                                   -->
+    <!-- ============================================================ -->
+    <section id="panel-photos" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <div>
+            <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+              旅途光影與納經留念
+            </span>
+            <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+              遍路與名城拍照記錄
+            </h2>
+            <p class="mt-0.5 text-xs text-ink-muted sm:text-sm">
+              可直接開啟手機相機拍照或從相簿選取照片，加上天數／札所景點標籤與筆記，自動保存在本機。
+            </p>
+          </div>
+          <button
+            type="button"
+            id="clearPhotosBtn"
+            class="self-start rounded-xl border border-vermilion-seal/40 bg-vermilion-soft px-3.5 py-2 text-xs font-semibold text-vermilion-seal transition hover:bg-vermilion-seal hover:text-white"
+          >
+            清空全部照片
+          </button>
+        </div>
+
+        <!-- 拍照／上傳表單 -->
+        <form id="photoForm" class="mt-4 space-y-3 rounded-2xl border border-washi-border bg-washi-soft/60 p-4">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="photoInput" class="block text-xs font-semibold text-indigoHenro-dark">
+                選擇或拍攝照片（支援手機鏡頭）
+              </label>
+              <input
+                id="photoInput"
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="mt-1.5 block w-full cursor-pointer rounded-xl border border-washi-border bg-washi-card px-3 py-2 text-xs text-ink-main file:mr-3 file:rounded-lg file:border-0 file:bg-indigoHenro file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigoHenro-dark"
+              />
+            </div>
+
+            <div>
+              <label for="photoTagSelect" class="block text-xs font-semibold text-indigoHenro-dark">
+                天數與札所／景點標籤
+              </label>
+              <select
+                id="photoTagSelect"
+                class="mt-1.5 block w-full rounded-xl border border-washi-border bg-washi-card px-3 py-2.5 text-xs text-ink-main focus:border-indigoHenro focus:outline-none sm:text-sm"
+              >
+                <option value="D1 高知機場 → 德島">D1 高知機場 → 德島</option>
+                <option value="D2 遍路第 1–4 番">D2 遍路第 1–4 番</option>
+                <option value="D3 遍路第 5–9 番">D3 遍路第 5–9 番</option>
+                <option value="D4 第 10 番切幡寺・鴨島斷點">D4 第 10 番切幡寺・鴨島斷點</option>
+                <option value="D5 丸龜城・高松城跡">D5 丸龜城・高松城跡</option>
+                <option value="D6 屋島・第 84 番屋島寺・展望台">D6 屋島・第 84 番屋島寺・展望台</option>
+                <option value="D7 高松 → 岡山站 → 岡山機場">D7 高松 → 岡山站 → 岡山機場</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="photoNoteInput" class="block text-xs font-semibold text-indigoHenro-dark">
+              隨手筆記（札所印記、天氣或感想）
+            </label>
+            <input
+              id="photoNoteInput"
+              type="text"
+              placeholder="例如：第 1 番靈山寺領取納經帳、丸龜城石垣風景、屋島展望台海景..."
+              class="mt-1.5 block w-full rounded-xl border border-washi-border bg-washi-card px-3.5 py-2.5 text-xs text-ink-main placeholder:text-ink-muted/70 focus:border-indigoHenro focus:outline-none sm:text-sm"
+            />
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-ink-muted">
+              提示：圖片會自動壓縮後存入瀏覽器空間，方便離線查看。
+            </span>
+            <button
+              type="submit"
+              class="rounded-xl bg-indigoHenro px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigoHenro-dark sm:text-sm"
+            >
+              儲存照片記錄
+            </button>
+          </div>
+        </form>
+
+        <!-- 照片牆 -->
+        <div id="photoGallery" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. 7 天行程總覽（Compact 7-Day Itinerary Overview）            -->
+    <!-- ============================================================ -->
+    <section id="panel-itinerary" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi sm:p-6">
+        <span class="henro-seal inline-block rounded px-2 py-0.5 text-[11px] font-bold">
+          第一段 7 天路線
+        </span>
+        <h2 class="mt-1.5 font-serif text-lg font-bold text-indigoHenro-dark sm:text-xl">
+          7 天行程總覽（高知進・岡山出）
+        </h2>
+        <p class="mt-1 text-xs text-ink-muted sm:text-sm">
+          D1～D3 連住 JR 德島站周邊（3 晚），D4～D6 連住 JR 高松站周邊（3 晚）；D4 於 JR 鴨島站確立下次往西接續第 11 番藤井寺與第 12 番燒山寺的斷點。
+        </p>
+
+        <div id="itineraryList" class="mt-5 space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto mt-8 max-w-5xl border-t border-washi-border px-4 py-5 text-center text-xs text-ink-muted sm:px-6">
+    同行二人・四國遍路第一段隨身旅伴｜出發前請再次核對當日 JR、巴士、寺院納經時間與航班規定。
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 儲存鍵值（localStorage Keys）
+      // =====================================================================
+      const STORAGE_KEYS = {
+        CHECKLIST: 'henro_stage1_checklist_v1',
+        PHOTOS: 'henro_stage1_photos_v1',
+        ACTIVE_TAB: 'henro_stage1_active_tab_v1',
+      };
+
+      // =====================================================================
+      // 預設可勾選清單資料
+      // =====================================================================
+      const DEFAULT_CHECKLIST = [
+        // 分類 1：遍路裝備與補給
+        { id: 'g1', cat: 'gear', text: '納經帳（或第 1 番靈山寺購置）與墨乾保護紙', done: false },
+        { id: 'g2', cat: 'gear', text: '白衣、輪袈裟、納札、金剛杖（注意搭機托運規定）', done: false },
+        { id: 'g3', cat: 'gear', text: '充足 5 日圓硬幣（賽錢）與 100 日圓零錢（納經 300 日圓／寺）', done: false },
+        { id: 'g4', cat: 'gear', text: '每日行動糧（飯糰、能量棒等）與 1–1.5L 飲水／電解質', done: false },
+        { id: 'g5', cat: 'gear', text: '防水外套、輕量雨具、遮陽帽與防曬／防風衣物', done: false },
+        { id: 'g6', cat: 'gear', text: '護膝、透氣貼布、水泡貼與慣用常備藥品', done: false },
+
+        // 分類 2：D1–D4 德島（1–10番＆鴨島斷點）
+        { id: 't1', cat: 'd1_d4', text: 'D1 中午抵高知機場 → 機場巴士接 JR 特急經阿波池田抵德島站', done: false },
+        { id: 't2', cat: 'd1_d4', text: 'D1 傍晚於德島站周邊超市／超商買齊 D2 行動糧與零錢', done: false },
+        { id: 't3', cat: 'd1_d4', text: 'D2 參拜第 1 番靈山寺～第 4 番大日寺（留意返回德島站交通）', done: false },
+        { id: 't4', cat: 'd1_d4', text: 'D3 徒步第 5 番～第 9 番法輪寺，並銜接鴨島站返德島', done: false },
+        { id: 't5', cat: 'd1_d4', text: 'D4 攀登第 10 番切幡寺（333 階）並於 JR 鴨島站留下斷點記錄', done: false },
+
+        // 分類 3：D5–D7 高松・屋島・岡山返台
+        { id: 'k1', cat: 'd5_d7', text: 'D4 下午搭 JR 特急「渦潮號」由德島移師高松站', done: false },
+        { id: 'k2', cat: 'd5_d7', text: 'D5 搭 JR 予讚線往返丸龜城，再走訪高松城跡（玉藻公園）', done: false },
+        { id: 'k3', cat: 'd5_d7', text: 'D6 前往屋島（第 84 番屋島寺＋屋島展望台），先查接駁末班車', done: false },
+        { id: 'k4', cat: 'd5_d7', text: 'D7 航班起飛前至少 3.5–4 小時自高松搭 Marine Liner 經岡山站轉機場巴士', done: false },
+        { id: 'k5', cat: 'd5_d7', text: 'D7 岡山機場辦理金剛杖特殊行李托運與出境手續', done: false },
+      ];
+
+      const CATEGORY_META = {
+        gear: { title: '遍路裝備與補給', badge: '隨身必備' },
+        d1_d4: { title: 'D1–D4 德島（1–10番＆鴨島斷點）', badge: '德島段' },
+        d5_d7: { title: 'D5–D7 高松・屋島・岡山返台', badge: '高松＆返台' },
+      };
+
+      // =====================================================================
+      // 7 天行程資料
+      // =====================================================================
+      const ITINERARY_DAYS = [
+        {
+          day: 'Day 1',
+          title: '抵高知機場 → 直奔德島站',
+          stay: 'JR 德島站周邊（連住第 1 晚）',
+          summary: '12:00 左右抵高知龍馬機場，搭機場巴士至高知站，轉 JR 土讚線特急經阿波池田轉德島線特急抵德島站；傍晚入住並採買 D2 行動糧與零錢。',
+        },
+        {
+          day: 'Day 2',
+          title: '遍路第 1～4 番徒步',
+          stay: 'JR 德島站周邊（連住第 2 晚）',
+          summary: '搭 JR 高德線至板東站，參拜第 1 番靈山寺後依序徒步至極樂寺、金泉寺與大日寺（寺廟間約 9.3 km＋往返車站步行），傍晚返回德島站。',
+        },
+        {
+          day: 'Day 3',
+          title: '遍路第 5～9 番徒步',
+          stay: 'JR 德島站周邊（連住第 3 晚）',
+          summary: '自昨日終點起走，徒步串聯第 5 番至第 9 番法輪寺（寺廟間約 13 km），再步行約 3.8 km 至 JR 鴨島站搭 JR 德島線返回德島站。',
+        },
+        {
+          day: 'Day 4',
+          title: '第 10 番切幡寺（鴨島斷點）→ 移師高松',
+          stay: 'JR 高松站周邊（連住第 1 晚）',
+          summary: '由鴨島站起走跨越吉野川至第 10 番切幡寺（333 階石階），回鴨島站確立下次接續第 11 番斷點；回德島取行李後搭特急「渦潮號」往高松。',
+        },
+        {
+          day: 'Day 5',
+          title: '丸龜城 ＋ 高松城跡（玉藻公園）',
+          stay: 'JR 高松站周邊（連住第 2 晚）',
+          summary: '上午搭 JR 予讚線至丸龜站登頂丸龜城，午後回高松市區走訪高松城跡（海水護城河與庭園），晚上享用讚岐烏龍麵。',
+        },
+        {
+          day: 'Day 6',
+          title: '屋島巡禮（第 84 番屋島寺 ＋ 屋島展望台）',
+          stay: 'JR 高松站周邊（連住第 3 晚）',
+          summary: '從高松搭電車轉屋島山上接駁巴士上山，參拜第 84 番屋島寺並至屋島展望台眺望瀨戶內海；午後返回高松市區採買與打包。',
+        },
+        {
+          day: 'Day 7',
+          title: '高松 → 岡山站 → 岡山機場返台',
+          stay: '返抵台灣',
+          summary: '搭 JR 快速「Marine Liner」經瀨戶大橋抵岡山站，轉岡山機場利木津巴士赴岡山桃太郎機場，辦理金剛杖特殊行李托運後搭機返台。',
+        },
+      ];
+
+      // =====================================================================
+      // 天氣監測地點資料（Open-Meteo）
+      // =====================================================================
+      const WEATHER_LOCATIONS = [
+        { id: 'tokushima', name: '德島市', tag: 'D1–D4 遍路 1–10 番', lat: 34.0658, lon: 134.5593 },
+        { id: 'takamatsu', name: '高松市／屋島', tag: 'D5–D6 名城・84番屋島寺', lat: 34.3401, lon: 134.0434 },
+        { id: 'kochi', name: '高知市', tag: 'D1 機場入關・轉車', lat: 33.5597, lon: 133.5311 },
+        { id: 'okayama', name: '岡山市', tag: 'D7 跨海轉乘・機場返台', lat: 34.6555, lon: 133.9195 },
+      ];
+
+      // =====================================================================
+      // 日語遍路與旅途翻譯句型庫
+      // =====================================================================
+      const PHRASEBOOK = [
+        {
+          id: 'p1',
+          cat: 'nokyo',
+          catLabel: '納經與參拜',
+          zh: '請問納經所在哪裡？我想請您寫納經。',
+          ja: '納経所はどこですか？納経をお願いします。',
+          romaji: 'Nōkyōjo wa doko desu ka? Nōkyō o onegai shimasu.',
+        },
+        {
+          id: 'p2',
+          cat: 'nokyo',
+          catLabel: '納經與參拜',
+          zh: '因為墨水還沒乾，請先不要闔上納經帳。',
+          ja: '墨が乾いていないので、まだ閉じないでください。',
+          romaji: 'Sumi ga kawaite inai node, mada tojinaide kudasai.',
+        },
+        {
+          id: 'p3',
+          cat: 'hotel',
+          catLabel: '住宿與晚到',
+          zh: '不好意思，因為步行／搭車延誤，我會晚一點抵達。',
+          ja: 'すみません、歩きや電車の遅れで到着が遅れます。',
+          romaji: 'Sumimasen, aruki ya densha no okure de tōchaku ga okuremasu.',
+        },
+        {
+          id: 'p4',
+          cat: 'hotel',
+          catLabel: '住宿與晚到',
+          zh: '請問可以寄放行李嗎？／請問有洗衣機可以使用嗎？',
+          ja: '荷物を預かってもらえますか？洗濯機は使えますか？',
+          romaji: 'Nimotsu o azukatte moraemasu ka? Sentakuki wa tsukaemasu ka?',
+        },
+        {
+          id: 'p5',
+          cat: 'food',
+          catLabel: '餐飲與補給',
+          zh: '可以幫我裝飲用水嗎？／請問哪裡可以買到水或食物？',
+          ja: '飲み水を入れてもらえますか？水や食べ物はどこで買えますか？',
+          romaji: 'Nomimizu o irete moraemasu ka? Mizu ya tabemono wa doko de kaemasu ka?',
+        },
+        {
+          id: 'p6',
+          cat: 'food',
+          catLabel: '餐飲與補給',
+          zh: '請幫我減少鹽分／調味料，謝謝。',
+          ja: '塩分や調味料を少なめにしてください。ありがとうございます。',
+          romaji: 'Enbun ya chōmiryō o sukuname ni shite kudasai. Arigatō gozaimasu.',
+        },
+        {
+          id: 'p7',
+          cat: 'transit',
+          catLabel: '交通與行李',
+          zh: '這班車有到［德島／高松／岡山／丸龜］嗎？',
+          ja: 'この電車・バスは［徳島／高松／岡山／丸亀］へ行きますか？',
+          romaji: 'Kono densha / basu wa [Tokushima / Takamatsu / Okayama / Marugame] e ikimasu ka?',
+        },
+        {
+          id: 'p8',
+          cat: 'transit',
+          catLabel: '交通與行李',
+          zh: '這根金剛杖（長條物品）可以辦理特殊行李托運嗎？',
+          ja: 'この金剛杖（長い荷物）は特殊手荷物として預けられますか？',
+          romaji: 'Kono kongōzue (nagai nimotsu) wa tokushu tenimotsu to shite azukeraremasu ka?',
+        },
+        {
+          id: 'p9',
+          cat: 'emergency',
+          catLabel: '求助與安全',
+          zh: '我的腳起水泡／膝蓋不舒服，請問附近有藥局或計程車嗎？',
+          ja: '足に豆ができて膝が痛いです。近くに薬局やタクシーはありますか？',
+          romaji: 'Ashi ni mame ga dekite hiza ga itai desu. Chikaku ni yakkyoku ya takushī wa arimasu ka?',
+        },
+      ];
+
+      const BUILDER_TEMPLATES = {
+        nokyo: {
+          zh: '請問納經所在哪裡？',
+          ja: '納経所はどこですか？',
+          romaji: 'Nōkyōjo wa doko desu ka?',
+        },
+        bus_stop: {
+          zh: '請問最近的公車站牌在哪裡？',
+          ja: '一番近いバス停はどこですか？',
+          romaji: 'Ichiban chikai basutei wa doko desu ka?',
+        },
+        water: {
+          zh: '請問可以補充飲用水嗎？',
+          ja: '飲み水を補給できますか？',
+          romaji: 'Nomimizu o hokyū dekimasu ka?',
+        },
+        late_checkin: {
+          zh: '不好意思，我會晚一點到飯店。',
+          ja: 'すみません、チェックインが遅れます。',
+          romaji: 'Sumimasen, chekkuin ga okuremasu.',
+        },
+        luggage_staff: {
+          zh: '請問金剛杖可以辦理托運嗎？',
+          ja: '金剛杖を預けることはできますか？',
+          romaji: 'Kongōzue o azukeru koto wa dekimasu ka?',
+        },
+      };
+
+      // =====================================================================
+      // 提示訊息工具（Toast）
+      // =====================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastMessage');
+        textEl.textContent = msg;
+        banner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3200);
+      }
+
+      document.getElementById('toastCloseBtn').addEventListener('click', () => {
+        document.getElementById('toastBanner').classList.add('hidden');
+      });
+
+      // =====================================================================
+      // 分頁切換邏輯
+      // =====================================================================
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.classList.toggle('tab-btn-active', isActive);
+          btn.classList.toggle('tab-btn-inactive', !isActive);
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, tabName);
+        } catch (e) {
+          // 忽略儲存限制
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      // =====================================================================
+      // 1. 可勾選清單邏輯
+      // =====================================================================
+      let checklistItems = [];
+
+      function loadChecklist() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CHECKLIST);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              checklistItems = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          // 發生錯誤時退回預設清單
+        }
+        checklistItems = DEFAULT_CHECKLIST.map((item) => ({ ...item }));
+      }
+
+      function saveChecklist() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(checklistItems));
+        } catch (e) {
+          showToast('儲存空間受限，部分清單變更可能無法永久保存');
+        }
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById('checklistCategoriesContainer');
+        container.innerHTML = '';
+
+        const totalCount = checklistItems.length;
+        const doneCount = checklistItems.filter((i) => i.done).length;
+        const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+
+        document.getElementById('checklistProgressText').textContent =
+          `${doneCount} / ${totalCount} 項（${pct}%）`;
+        document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+        Object.keys(CATEGORY_META).forEach((catKey) => {
+          const meta = CATEGORY_META[catKey];
+          const items = checklistItems.filter((item) => item.cat === catKey);
+
+          const card = document.createElement('div');
+          card.className =
+            'flex flex-col rounded-2xl border border-washi-border bg-washi-card p-4 shadow-washi';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between border-b border-washi-border pb-2.5';
+          header.innerHTML = `
+            <h3 class="font-bold text-indigoHenro-dark text-sm sm:text-base">${escapeHtml(meta.title)}</h3>
+            <span class="rounded-full bg-washi-soft px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted">${meta.badge}</span>
+          `;
+          card.appendChild(header);
+
+          const list = document.createElement('ul');
+          list.className = 'mt-3 space-y-2.5 flex-1';
+
+          if (items.length === 0) {
+            const empty = document.createElement('li');
+            empty.className = 'py-4 text-center text-xs text-ink-muted';
+            empty.textContent = '此分類目前沒有項目';
+            list.appendChild(empty);
+          } else {
+            items.forEach((item) => {
+              const li = document.createElement('li');
+              li.className =
+                'flex items-start justify-between gap-2 rounded-xl border border-transparent p-2 transition hover:border-washi-border hover:bg-washi-soft/50';
+
+              const label = document.createElement('label');
+              label.className = 'flex flex-1 cursor-pointer items-start gap-2.5 select-none';
+
+              const checkbox = document.createElement('input');
+              checkbox.type = 'checkbox';
+              checkbox.checked = Boolean(item.done);
+              checkbox.className =
+                'custom-checkbox mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-washi-border accent-moss-henro';
+              checkbox.addEventListener('change', () => {
+                item.done = checkbox.checked;
+                saveChecklist();
+                renderChecklist();
+              });
+
+              const span = document.createElement('span');
+              span.className = `text-xs leading-relaxed sm:text-sm ${
+                item.done ? 'line-through text-ink-muted/70' : 'text-ink-main'
+              }`;
+              span.textContent = item.text;
+
+              label.appendChild(checkbox);
+              label.appendChild(span);
+
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.title = '移除此項目';
+              delBtn.className =
+                'rounded-lg px-2 py-0.5 text-xs text-ink-muted/60 transition hover:bg-vermilion-soft hover:text-vermilion-seal';
+              delBtn.textContent = '✕';
+              delBtn.addEventListener('click', () => {
+                checklistItems = checklistItems.filter((x) => x.id !== item.id);
+                saveChecklist();
+                renderChecklist();
+                showToast('已移除清單項目');
+              });
+
+              li.appendChild(label);
+              li.appendChild(delBtn);
+              list.appendChild(li);
+            });
+          }
+
+          card.appendChild(list);
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = document.getElementById('newChecklistCategory').value;
+        const input = document.getElementById('newChecklistInput');
+        const text = input.value.trim();
+        if (!text) {
+          showToast('請先輸入要加入的清單內容');
+          input.focus();
+          return;
+        }
+        checklistItems.push({
+          id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          cat,
+          text,
+          done: false,
+        });
+        input.value = '';
+        saveChecklist();
+        renderChecklist();
+        showToast('已新增至可勾選清單');
+      });
+
+      document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+        checklistItems = DEFAULT_CHECKLIST.map((item) => ({ ...item }));
+        saveChecklist();
+        renderChecklist();
+        showToast('已重設為預設遍路清單');
+      });
+
+      // =====================================================================
+      // 3. 當地天氣即時狀況（Open-Meteo API）
+      // =====================================================================
+      function describeWeatherCode(code) {
+        if (code === 0) return { label: '晴朗', icon: '☀️' };
+        if (code === 1 || code === 2) return { label: '晴時多雲', icon: '⛅' };
+        if (code === 3) return { label: '多雲／陰天', icon: '☁️' };
+        if (code === 45 || code === 48) return { label: '起霧／能見度受限', icon: '🌫️' };
+        if (code >= 51 && code <= 57) return { label: '毛毛雨', icon: '🌦️' };
+        if (code >= 61 && code <= 67) return { label: '降雨', icon: '🌧️' };
+        if (code >= 71 && code <= 77) return { label: '降雪', icon: '❄️' };
+        if (code >= 80 && code <= 82) return { label: '陣雨', icon: '🌧️' };
+        if (code >= 95) return { label: '雷雨', icon: '⛈️' };
+        return { label: '天氣多變', icon: '🌤️' };
+      }
+
+      async function fetchAllWeather() {
+        const grid = document.getElementById('weatherGrid');
+        const updatedEl = document.getElementById('weatherLastUpdated');
+        updatedEl.textContent = '正在向 Open-Meteo 查詢最新氣象...';
+
+        grid.innerHTML = WEATHER_LOCATIONS.map(
+          (loc) => `
+          <div class="rounded-2xl border border-washi-border bg-washi-soft/50 p-4 animate-pulse">
+            <div class="h-4 w-28 rounded bg-washi-border"></div>
+            <div class="mt-3 h-7 w-20 rounded bg-washi-border"></div>
+            <div class="mt-2 h-3 w-40 rounded bg-washi-border"></div>
+          </div>
+        `
+        ).join('');
+
+        try {
+          const lats = WEATHER_LOCATIONS.map((l) => l.lat).join(',');
+          const lons = WEATHER_LOCATIONS.map((l) => l.lon).join(',');
+          const url =
+            `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lats)}` +
+            `&longitude=${encodeURIComponent(lons)}` +
+            `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation` +
+            `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+            `&timezone=Asia%2FTokyo`;
+
+          const res = await fetch(url);
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : [data];
+
+          grid.innerHTML = '';
+          WEATHER_LOCATIONS.forEach((loc, idx) => {
+            const item = list[idx] || {};
+            const cur = item.current || {};
+            const daily = item.daily || {};
+            const wInfo = describeWeatherCode(cur.weather_code);
+            const temp = cur.temperature_2m !== undefined ? `${Math.round(cur.temperature_2m)}°C` : '--';
+            const feels =
+              cur.apparent_temperature !== undefined ? `${Math.round(cur.apparent_temperature)}°C` : '--';
+            const wind =
+              cur.wind_speed_10m !== undefined ? `${Math.round(cur.wind_speed_10m)} km/h` : '--';
+            const precip =
+              cur.precipitation !== undefined ? `${cur.precipitation} mm` : '0 mm';
+
+            const todayMax =
+              daily.temperature_2m_max && daily.temperature_2m_max[0] !== undefined
+                ? `${Math.round(daily.temperature_2m_max[0])}°C`
+                : '--';
+            const todayMin =
+              daily.temperature_2m_min && daily.temperature_2m_min[0] !== undefined
+                ? `${Math.round(daily.temperature_2m_min[0])}°C`
+                : '--';
+            const rainProb =
+              daily.precipitation_probability_max && daily.precipitation_probability_max[0] !== undefined
+                ? `${daily.precipitation_probability_max[0]}%`
+                : '--';
+
+            const card = document.createElement('div');
+            card.className =
+              'rounded-2xl border border-washi-border bg-washi-soft/60 p-4 transition hover:border-indigoHenro/50';
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="rounded-md bg-indigoHenro/10 px-2 py-0.5 text-[11px] font-semibold text-indigoHenro">
+                    ${escapeHtml(loc.tag)}
+                  </span>
+                  <h3 class="mt-1.5 font-serif text-base font-bold text-indigoHenro-dark">${escapeHtml(loc.name)}</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-2xl leading-none">${wInfo.icon}</div>
+                  <div class="mt-1 text-xs font-semibold text-ink-main">${wInfo.label}</div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-baseline gap-3">
+                <span class="text-3xl font-bold text-indigoHenro-dark">${temp}</span>
+                <span class="text-xs text-ink-muted">體感 ${feels} · 今日 ${todayMin}～${todayMax}</span>
+              </div>
+
+              <div class="mt-3 grid grid-cols-2 gap-2 border-t border-washi-border pt-2.5 text-xs text-ink-muted">
+                <div>風速：<strong class="text-ink-main">${wind}</strong></div>
+                <div>今日降雨機率：<strong class="text-ink-main">${rainProb}</strong></div>
+                <div class="col-span-2">目前降水量：<strong class="text-ink-main">${precip}</strong></div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+
+          const nowStr = new Date().toLocaleTimeString('zh-TW', {
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          updatedEl.textContent = `最後更新時間：今日 ${nowStr}（日本時間 Asia/Tokyo 同步）`;
+        } catch (err) {
+          updatedEl.textContent = '暫時無法連線至氣象伺服器，請稍後再試或檢查網路。';
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-vermilion-seal/30 bg-vermilion-soft p-4 text-xs text-vermilion-seal sm:text-sm">
+              即時天氣讀取失敗（${escapeHtml(err.message || '網路逾時')}）。建議點選上方「重新整理天氣」再試一次，出發前也可對照當地氣象預報攜帶雨具與防風衣物。
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('refreshWeatherBtn').addEventListener('click', () => {
+        fetchAllWeather();
+      });
+
+      // =====================================================================
+      // 4. 翻譯功能與日語語音朗讀（Web Speech API ja-JP）
+      // =====================================================================
+      let selectedPhraseCat = 'all';
+
+      function speakJapanese(text) {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音朗讀，可參考假名與羅馬拼音發音');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ja-JP';
+          utter.rate = 0.95;
+          const voices = window.speechSynthesis.getVoices();
+          const jaVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+          if (jaVoice) {
+            utter.voice = jaVoice;
+          }
+          window.speechSynthesis.speak(utter);
+          showToast(`朗讀日語：${text}`);
+        } catch (e) {
+          showToast('無法播放語音，請確認裝置音量或語音設定');
+        }
+      }
+
+      function renderPhraseCategories() {
+        const cats = [
+          { key: 'all', label: '全部句型' },
+          { key: 'nokyo', label: '納經與參拜' },
+          { key: 'hotel', label: '住宿與晚到' },
+          { key: 'food', label: '餐飲與補給' },
+          { key: 'transit', label: '交通與行李' },
+          { key: 'emergency', label: '求助與安全' },
+        ];
+        const wrap = document.getElementById('phraseCategoryButtons');
+        wrap.innerHTML = '';
+        cats.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = selectedPhraseCat === c.key;
+          btn.className = `rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'border-indigoHenro bg-indigoHenro text-white'
+              : 'border-washi-border bg-washi-card text-ink-main hover:bg-washi-soft'
+          }`;
+          btn.textContent = c.label;
+          btn.addEventListener('click', () => {
+            selectedPhraseCat = c.key;
+            renderPhraseCategories();
+            renderPhraseCards();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderPhraseCards() {
+        const query = document.getElementById('phraseSearchInput').value.trim().toLowerCase();
+        const container = document.getElementById('phraseCardsContainer');
+        container.innerHTML = '';
+
+        const filtered = PHRASEBOOK.filter((p) => {
+          const matchCat = selectedPhraseCat === 'all' || p.cat === selectedPhraseCat;
+          const matchText =
+            !query ||
+            p.zh.toLowerCase().includes(query) ||
+            p.ja.toLowerCase().includes(query) ||
+            p.romaji.toLowerCase().includes(query) ||
+            p.catLabel.toLowerCase().includes(query);
+          return matchCat && matchText;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full rounded-xl border border-washi-border bg-washi-soft/60 p-6 text-center text-xs text-ink-muted sm:text-sm">
+              找不到符合的句型，試試清除搜尋關鍵字或切換其他分類。
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((p) => {
+          const card = document.createElement('div');
+          card.className =
+            'flex flex-col justify-between rounded-2xl border border-washi-border bg-washi-soft/55 p-4';
+          card.innerHTML = `
+            <div>
+              <span class="rounded-md bg-indigoHenro/10 px-2 py-0.5 text-[11px] font-semibold text-indigoHenro">
+                ${escapeHtml(p.catLabel)}
+              </span>
+              <p class="mt-2 text-sm font-bold text-ink-main">${escapeHtml(p.zh)}</p>
+              <p class="mt-1.5 font-serif text-base font-bold text-indigoHenro-dark">${escapeHtml(p.ja)}</p>
+              <p class="mt-0.5 text-xs italic text-ink-muted">${escapeHtml(p.romaji)}</p>
+            </div>
+            <div class="mt-3 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                class="speak-btn rounded-xl bg-moss-henro px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+              >
+                🔊 朗讀
+              </button>
+              <button
+                type="button"
+                class="copy-btn rounded-xl border border-washi-border bg-washi-card px-3 py-1.5 text-xs font-semibold text-ink-main transition hover:border-indigoHenro"
+              >
+                複製日文
+              </button>
+            </div>
+          `;
+
+          card.querySelector('.speak-btn').addEventListener('click', () => speakJapanese(p.ja));
+          card.querySelector('.copy-btn').addEventListener('click', () => copyToClipboard(p.ja));
+          container.appendChild(card);
+        });
+      }
+
+      function updatePhraseBuilder() {
+        const key = document.getElementById('phraseBuilderSelect').value;
+        const tpl = BUILDER_TEMPLATES[key];
+        const out = document.getElementById('phraseBuilderResult');
+        out.innerHTML = `
+          <div class="font-bold text-indigoHenro-dark">${escapeHtml(tpl.ja)}</div>
+          <div class="text-xs text-ink-muted">${escapeHtml(tpl.romaji)} · ${escapeHtml(tpl.zh)}</div>
+        `;
+      }
+
+      document.getElementById('phraseSearchInput').addEventListener('input', renderPhraseCards);
+      document.getElementById('phraseBuilderSelect').addEventListener('change', updatePhraseBuilder);
+      document.getElementById('speakBuilderBtn').addEventListener('click', () => {
+        const key = document.getElementById('phraseBuilderSelect').value;
+        speakJapanese(BUILDER_TEMPLATES[key].ja);
+      });
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`已複製：${text}`);
+        } catch (e) {
+          showToast('無法自動複製，請手動選取文字複製');
+        }
+      }
+
+      // =====================================================================
+      // 5. 拍照記錄（Photo Journal with Compression & localStorage）
+      // =====================================================================
+      let photoEntries = [];
+
+      function loadPhotos() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PHOTOS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              photoEntries = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          photoEntries = [];
+        }
+      }
+
+      function savePhotos() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(photoEntries));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('讀取照片失敗'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('圖片解析失敗'));
+            img.onload = () => {
+              let targetW = img.width;
+              let targetH = img.height;
+              if (targetW > maxWidth) {
+                targetH = Math.round((targetH * maxWidth) / targetW);
+                targetW = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderPhotoGallery() {
+        const gallery = document.getElementById('photoGallery');
+        gallery.innerHTML = '';
+
+        if (photoEntries.length === 0) {
+          gallery.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-washi-border bg-washi-soft/40 p-8 text-center text-xs text-ink-muted sm:text-sm">
+              目前還沒有拍照記錄。點選上方「選擇或拍攝照片」即可記錄札所、名城或旅途風景。
+            </div>
+          `;
+          return;
+        }
+
+        photoEntries.forEach((entry) => {
+          const card = document.createElement('article');
+          card.className =
+            'overflow-hidden rounded-2xl border border-washi-border bg-washi-soft/50 shadow-sm flex flex-col justify-between';
+
+          const img = document.createElement('img');
+          img.src = entry.imageData;
+          img.alt = entry.note || entry.tag;
+          img.className = 'h-48 w-full object-cover bg-washi-border';
+          img.onerror = function () {
+            this.src =
+              'https://placehold.co/600x400/EFE9DC/1E3A5F?text=Henro+Photo';
+          };
+
+          const body = document.createElement('div');
+          body.className = 'p-3.5 flex-1';
+          body.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-indigoHenro/10 px-2 py-0.5 text-[11px] font-semibold text-indigoHenro">
+                ${escapeHtml(entry.tag)}
+              </span>
+              <span class="text-[11px] text-ink-muted">${escapeHtml(entry.timeLabel || '')}</span>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-ink-main sm:text-sm">
+              ${escapeHtml(entry.note || '（無文字筆記）')}
+            </p>
+          `;
+
+          const footer = document.createElement('div');
+          footer.className = 'border-t border-washi-border px-3.5 py-2 flex justify-end';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className =
+            'rounded-lg px-2.5 py-1 text-xs font-semibold text-vermilion-seal transition hover:bg-vermilion-soft';
+          delBtn.textContent = '刪除照片';
+          delBtn.addEventListener('click', () => {
+            photoEntries = photoEntries.filter((p) => p.id !== entry.id);
+            savePhotos();
+            renderPhotoGallery();
+            showToast('已刪除該筆拍照記錄');
+          });
+
+          footer.appendChild(delBtn);
+          card.appendChild(img);
+          card.appendChild(body);
+          card.appendChild(footer);
+          gallery.appendChild(card);
+        });
+      }
+
+      document.getElementById('photoForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('photoInput');
+        const tag = document.getElementById('photoTagSelect').value;
+        const note = document.getElementById('photoNoteInput').value.trim();
+        const file = fileInput.files && fileInput.files[0];
+
+        if (!file) {
+          showToast('請先選擇或拍攝一張照片');
+          return;
+        }
+
+        try {
+          showToast('正在處理照片...');
+          const compressed = await compressImageFile(file);
+          const newEntry = {
+            id: `photo_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            tag,
+            note,
+            imageData: compressed,
+            timeLabel: new Date().toLocaleDateString('zh-TW', {
+              month: 'numeric',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            }),
+          };
+
+          photoEntries.unshift(newEntry);
+          let saved = savePhotos();
+          // 若超過瀏覽器儲存配額，嘗試移除最舊的幾張再存一次
+          while (!saved && photoEntries.length > 1) {
+            photoEntries.pop();
+            saved = savePhotos();
+          }
+
+          fileInput.value = '';
+          document.getElementById('photoNoteInput').value = '';
+          renderPhotoGallery();
+
+          if (saved) {
+            showToast('已儲存拍照記錄');
+          } else {
+            showToast('瀏覽器儲存空間已滿，建議刪除部分舊照片後再新增');
+          }
+        } catch (err) {
+          showToast(err.message || '照片處理失敗，請換一張照片再試');
+        }
+      });
+
+      document.getElementById('clearPhotosBtn').addEventListener('click', () => {
+        if (photoEntries.length === 0) {
+          showToast('目前沒有可清空的照片');
+          return;
+        }
+        photoEntries = [];
+        savePhotos();
+        renderPhotoGallery();
+        showToast('已清空全部拍照記錄');
+      });
+
+      // =====================================================================
+      // 6. 7 天行程總覽渲染
+      // =====================================================================
+      function renderItinerary() {
+        const list = document.getElementById('itineraryList');
+        list.innerHTML = '';
+
+        ITINERARY_DAYS.forEach((d) => {
+          const item = document.createElement('div');
+          item.className =
+            'rounded-2xl border border-washi-border bg-washi-soft/55 p-4 transition hover:border-indigoHenro/40';
+          item.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-lg bg-indigoHenro px-2.5 py-0.5 text-xs font-bold text-white">
+                  ${escapeHtml(d.day)}
+                </span>
+                <h3 class="font-bold text-indigoHenro-dark text-sm sm:text-base">
+                  ${escapeHtml(d.title)}
+                </h3>
+              </div>
+              <span class="rounded-full border border-washi-border bg-washi-card px-3 py-0.5 text-xs font-medium text-ink-muted">
+                住宿：${escapeHtml(d.stay)}
+              </span>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-ink-main sm:text-sm">
+              ${escapeHtml(d.summary)}
+            </p>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      // =====================================================================
+      // 跳字安全函式
+      // =====================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // =====================================================================
+      // 初始化啟動
+      // =====================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        loadChecklist();
+        renderChecklist();
+
+        loadPhotos();
+        renderPhotoGallery();
+
+        renderPhraseCategories();
+        updatePhraseBuilder();
+        renderPhraseCards();
+
+        renderItinerary();
+        fetchAllWeather();
+
+        try {
+          const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
+          if (savedTab && document.getElementById(`panel-${savedTab}`)) {
+            activateTab(savedTab);
+          }
+        } catch (e) {
+          // 忽略
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
